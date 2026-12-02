@@ -51,3 +51,7 @@ Neighbouring lookbacks (180/240, 240/120, 240/300) behave the same way, so 240/2
 ## Determinism
 
 The bot reads only the bars the harness sends (closes, highs, lows). No clock, no network, no randomness, no file access. Two runs produce byte-identical action logs (verified by the kit's own double-run in `grade-local`).
+
+## Race
+
+The dev window decides only who races: an entry qualifies for the live race only if its latest dev grade ended with a net PnL above $0 after every fee, slippage and price impact. The live race starts 15 minutes after the deadline (18:15Z, i.e. 01:15 WIB on 3 December 2026) and runs for 24 hours over 1,440 fresh 1-minute bars that nobody — organisers included — has seen when entries close. Ranking and prizes come from the net PnL on that race window alone; the dev result never counts toward them.
